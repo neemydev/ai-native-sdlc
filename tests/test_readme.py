@@ -21,6 +21,7 @@ def test_readme_explains_turning_off_and_updating():
     text = readme()
     assert "delete `.claude/sdlc.json`" in text
     assert "/plugin marketplace update neemydev" in text
+    assert "/plugin update sdlc@neemydev" in text
 
 
 def test_readme_states_known_limit():

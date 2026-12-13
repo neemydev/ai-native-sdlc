@@ -287,11 +287,14 @@ It does nothing there. The hooks only act in projects that have <code>.claude/sd
 
 ## ⬆️ Updating
 
+Two steps. The first gets the latest list of versions. The second installs the new version.
+
 ```
 /plugin marketplace update neemydev
+/plugin update sdlc@neemydev
 ```
 
-Or turn on auto-update: `/plugin` → **Marketplaces** → `neemydev`.
+Then restart Claude Code. Or turn on auto-update: `/plugin` → **Marketplaces** → `neemydev`.
 What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ---
