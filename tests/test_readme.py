@@ -27,6 +27,17 @@ def test_readme_states_known_limit():
     assert "shell commands" in readme()
 
 
+def test_readme_badge_matches_version():
+    version = json.loads((REPO / ".claude-plugin/plugin.json").read_text())["version"]
+    assert f"version-{version}-" in readme()
+
+
+def test_readme_explains_env_guard():
+    text = readme()
+    assert ".env.example" in text
+    assert '"protect_env": false' in text
+
+
 def test_changelog_matches_version():
     version = json.loads((REPO / ".claude-plugin/plugin.json").read_text())["version"]
     assert f"## {version}" in (REPO / "CHANGELOG.md").read_text()

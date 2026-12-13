@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-13
+
+- New `.env` guard hook: blocks Claude from reading, changing, searching, listing or printing
+  `.env` and `.env.<anything>` files (any case), including shell commands that name them.
+  `.env.example`, `.env.sample` and `.env.template` stay allowed.
+- On by default in projects with `.claude/sdlc.json`. Turn it off with `"protect_env": false`
+  in that file (only a human can edit it). A config file that can't be read keeps the guard on.
+- The session note says that `.env` files are off-limits while the guard is on.
+
 ## 0.1.0 — 2026-12-13
 
 First version.

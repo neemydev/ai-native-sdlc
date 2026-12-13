@@ -19,6 +19,8 @@ This project's own facts (which docs, test command, code folders) are in `.claud
    - Never set a plan's Status to `Approved`. Ask the user to change that line by hand.
    - Never edit `.claude/sdlc.json`. Tell the user what to change.
    - Never use a shell command (or any other trick) to write a file the gate blocked.
+   - Never read, change or print `.env` files: they hold secret keys. Let the program load
+     them itself. New key names go in `.env.example`, with empty values.
 
 4. **Proof before "done".**
    Run the tests and show the real test output. Never say "done", "fixed" or "works"

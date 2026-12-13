@@ -48,6 +48,8 @@ Write `code_paths` without `./`, for example `["src", "tests"]`.
 
 Show the list of files you created. Tell the user:
 - The workflow is on. Code in the chosen folders now needs a plan they approved.
+- `.env` files (secret keys) are now off-limits to Claude; `.env.example` is still fine.
+  To turn only that guard off, they add `"protect_env": false` to `.claude/sdlc.json` by hand.
 - To change the folders later, they edit `.claude/sdlc.json` by hand.
 - To turn it off, they delete `.claude/sdlc.json`.
 - Suggest they commit these files, and give a ready-to-copy message:

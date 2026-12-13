@@ -8,7 +8,7 @@
 <br>
 
 [![Tests](https://img.shields.io/github/actions/workflow/status/neemydev/ai-native-sdlc/test.yml?branch=main&style=flat-square&label=tests&logo=githubactions&logoColor=white)](https://github.com/neemydev/ai-native-sdlc/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-0.1.0-555?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.2.0-555?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square&logo=claude&logoColor=white)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
@@ -67,6 +67,7 @@ So you don't have to rebuild the workflow by hand in every project.
 | **Big changes** | You find out what it did after it did it | You read and approve a plan first |
 | **"It's done!"** | Maybe. Did it run the tests? | Real test output is pasted into the plan |
 | **Next session** | "Where were we?" | A progress log says what's done and what's next |
+| **Secret keys** | Claude can open your `.env` file | `.env` files are blocked |
 | **New project** | You explain your workflow all over again | One command: `/sdlc:setup` |
 
 ---
@@ -174,7 +175,7 @@ specs/
 
 ## 🛡️ The safety gate
 
-Rules on paper are easy to forget. So the plugin adds two **hooks**
+Rules on paper are easy to forget. So the plugin adds three **hooks**
 (small scripts that Claude Code runs at fixed moments).
 
 ### 1. The plan gate: runs before Claude creates or edits any file
@@ -200,15 +201,43 @@ When the gate blocks something, Claude sees a clear message and knows what to do
 - (plans found: 001-login-page=tested). Run /sdlc:new-spec or /sdlc:plan.
 ```
 
-### 2. The session note: runs when a session starts
+### 2. The .env guard: keeps your secret keys away from Claude
+
+A `.env` file holds real secret keys (API keys, passwords). Claude never needs to see them:
+your program loads them by itself. So the guard blocks Claude from reading, changing,
+searching or printing them.
+
+| Claude tries… | Example | Result |
+|---|---|---|
+| to open a secrets file | Read `.env`, `.env.local`, `.ENV` | ❌ blocked |
+| to edit or overwrite it | Edit `.env.production` | ❌ blocked |
+| a shell command that names it | `cat .env`, `source .env` | ❌ blocked |
+| to search or list it | Grep with `glob: ".env*"`, Glob `**/.env*` | ❌ blocked |
+| to use the example file | Read or write `.env.example` | ✅ allowed |
+| to read normal code | Read `config.py` | ✅ allowed |
+
+`.env.example`, `.env.sample` and `.env.template` are allowed, because they only hold key
+*names*, not real keys.
+
+It is **on by default** after `/sdlc:setup`. To turn it off in a project, add this line
+to `.claude/sdlc.json` yourself (Claude can't edit that file):
+
+```json
+"protect_env": false
+```
+
+### 3. The session note: runs when a session starts
 
 Claude gets a short note: the rules, which plan is open, and the "Next" lines from your
 progress log. So every session starts where the last one stopped.
 
 > [!WARNING]
-> **Known limit:** the gate watches Claude's file tools, not shell commands.
-> Claude could still write a file through a shell command. The workflow rules tell it
-> not to, but the hook can't stop it.
+> **Known limits:**
+> - The plan gate watches Claude's file tools, not shell commands. Claude could still
+>   write a file through a shell command. The workflow rules tell it not to, but the hook can't stop it.
+> - The `.env` guard catches commands that *name* a `.env` file. A tricky command like
+>   `cat .e*`, or one that searches every file in the project, can still get through.
+>   Keep `.env` in your `.gitignore` too.
 
 ---
 
@@ -253,6 +282,7 @@ It does nothing there. The hooks only act in projects that have <code>.claude/sd
 ## 🔌 Turning it off
 
 - **In one project:** delete `.claude/sdlc.json`.
+- **Only the `.env` guard, in one project:** add `"protect_env": false` to `.claude/sdlc.json`.
 - **Everywhere:** run `/plugin uninstall sdlc@neemydev`.
 
 ## ⬆️ Updating

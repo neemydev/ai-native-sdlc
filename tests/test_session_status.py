@@ -1,4 +1,6 @@
 """session_status.py: the short note Claude sees at the start of a session."""
+import json
+
 from conftest import make_project, run_hook
 
 NOTE = "session_status.py"
@@ -55,6 +57,21 @@ def test_note_with_no_specs_or_progress(tmp_path):
     code, out, _ = run_hook(NOTE, START, root)
     assert code == 0
     assert "Open plan: none." in out
+
+
+def test_note_mentions_env_guard_when_on(tmp_path):
+    root = make_project(tmp_path)
+    _, out, _ = run_hook(NOTE, START, root)
+    assert ".env" in out
+
+
+def test_note_skips_env_guard_when_off(tmp_path):
+    root = make_project(tmp_path)
+    (root / ".claude" / "sdlc.json").write_text(
+        json.dumps({"version": 1, "code_paths": ["src"], "protect_env": False}))
+    _, out, _ = run_hook(NOTE, START, root)
+    assert "sdlc workflow" in out
+    assert ".env" not in out
 
 
 def test_note_is_short(tmp_path):

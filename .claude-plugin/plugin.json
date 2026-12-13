@@ -1,6 +1,6 @@
 {
   "name": "sdlc",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Spec-first AI-native SDLC workflow: intent → spec → plan → build → test → progress log, with a plan-approval gate.",
   "author": {
     "name": "neemydev"

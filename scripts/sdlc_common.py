@@ -81,6 +81,22 @@ def load_config(root: Path) -> dict | None:
     return data
 
 
+def protect_env_on(root: Path) -> bool:
+    """Is the .env guard on? On whenever .claude/sdlc.json exists.
+
+    Only an exact `"protect_env": false` turns it off. A config file that exists
+    but can't be read keeps it on: a safety guard fails closed.
+    """
+    path = root / CONFIG_REL
+    if not path.is_file():
+        return False
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return True
+    return not (isinstance(data, dict) and data.get("protect_env") is False)
+
+
 def relative_path(root: Path, raw: str) -> str | None:
     """A file path (absolute or relative to root) as a POSIX path inside root, or None.
 

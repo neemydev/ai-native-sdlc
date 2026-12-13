@@ -28,11 +28,20 @@ def test_hooks_json_points_at_existing_scripts():
         assert (REPO / "scripts" / names[0]).is_file()
 
 
+def pre_tool_groups():
+    groups = [g for e, g, _ in all_commands() if e == "PreToolUse"]
+    return {SCRIPT_REF.findall(g["hooks"][0]["command"])[0]: g for g in groups}
+
+
 def test_gate_matcher_covers_file_tools():
-    pre = [g for e, g, _ in all_commands() if e == "PreToolUse"]
-    assert len(pre) == 1
-    assert pre[0]["matcher"] == "Edit|Write|MultiEdit|NotebookEdit"
-    assert "spec_gate.py" in pre[0]["hooks"][0]["command"]
+    gate = pre_tool_groups()["spec_gate.py"]
+    assert gate["matcher"] == "Edit|Write|MultiEdit|NotebookEdit"
+
+
+def test_env_guard_matcher_covers_read_search_and_shell():
+    guard = pre_tool_groups()["env_guard.py"]
+    assert set(guard["matcher"].split("|")) == {
+        "Read", "Edit", "Write", "MultiEdit", "NotebookEdit", "Grep", "Glob", "Bash"}
 
 
 def test_session_start_runs_status_script():
@@ -48,14 +57,16 @@ def test_commands_work_from_path_with_space(tmp_path):
     payload = json.dumps({"tool_name": "Write", "cwd": str(project),
                           "tool_input": {"file_path": str(project / "src" / "a.py"), "content": "x"}})
     results = {}
-    for event, _, hook in all_commands():
+    for _, _, hook in all_commands():
         cmd = hook["command"].replace("${CLAUDE_PLUGIN_ROOT}", str(plugin))
         proc = subprocess.run(cmd, shell=True, input=payload, capture_output=True, text=True,
                               env={"PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin",
                                    "CLAUDE_PROJECT_DIR": str(project)}, timeout=20)
-        results[event] = proc
+        results[SCRIPT_REF.findall(hook["command"])[0]] = proc
     # The gate really ran: it blocked code with no plan (exit 2), not "file not found".
-    assert results["PreToolUse"].returncode == 2, results["PreToolUse"].stderr
-    assert "Blocked by sdlc" in results["PreToolUse"].stderr
-    assert results["SessionStart"].returncode == 0
-    assert "sdlc workflow" in results["SessionStart"].stdout
+    assert results["spec_gate.py"].returncode == 2, results["spec_gate.py"].stderr
+    assert "Blocked by sdlc" in results["spec_gate.py"].stderr
+    # The .env guard really ran and let a normal file through.
+    assert results["env_guard.py"].returncode == 0, results["env_guard.py"].stderr
+    assert results["session_status.py"].returncode == 0
+    assert "sdlc workflow" in results["session_status.py"].stdout
