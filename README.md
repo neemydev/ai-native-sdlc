@@ -1,19 +1,22 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="sdlc: make Claude Code think before it codes. Intent, Spec, Plan, you approve, Build, Test, Log." width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="AI-Native SDLC, a Claude Code plugin. Intent, Spec, Plan, You approve, Build, Test, Log." width="100%">
+</picture>
 
 <br>
 
-[![Tests](https://img.shields.io/github/actions/workflow/status/neemydev/ai-native-sdlc/test.yml?branch=main&style=for-the-badge&label=tests&logo=githubactions&logoColor=white)](https://github.com/neemydev/ai-native-sdlc/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-0.1.0-8b5cf6?style=for-the-badge)](CHANGELOG.md)
-[![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://docs.claude.com/en/docs/claude-code/plugins)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](LICENSE)
+[![Tests](https://img.shields.io/github/actions/workflow/status/neemydev/ai-native-sdlc/test.yml?branch=main&style=flat-square&label=tests&logo=githubactions&logoColor=white)](https://github.com/neemydev/ai-native-sdlc/actions/workflows/test.yml)
+[![Version](https://img.shields.io/badge/version-0.1.0-555?style=flat-square)](CHANGELOG.md)
+[![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square&logo=claude&logoColor=white)](https://docs.claude.com/en/docs/claude-code/plugins)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
 
-**A Claude Code plugin that turns every change into small, approved steps:**<br>
-idea → spec → plan → code → tests → notes for next time.
+**Anthropic's [AI-native SDLC playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook), packaged as a Claude Code plugin.**<br>
+Every change goes through small steps you approve: idea → spec → plan → code → tests → notes for next time.
 
-[Install](#install) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Safety gate](#safety-gate) · [FAQ](#faq)
+[Playbook](#playbook) · [Install](#install) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Safety gate](#safety-gate) · [FAQ](#faq)
 
 </div>
 
@@ -35,9 +38,30 @@ Only then can it touch your code. When it says "done", it shows real test output
 
 ---
 
+<a id="playbook"></a>
+
+## 📚 Built on Anthropic's AI-native SDLC playbook
+
+**SDLC** means *software development life cycle*: the steps that take an idea to working software.
+Anthropic's free course **[AI-native SDLC playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook)** shows how to run those steps with Claude.
+
+This plugin turns the course into real tools: commands, templates and a safety check.
+So you don't have to rebuild the workflow by hand in every project.
+
+| Playbook stage | What the plugin gives you |
+|---|---|
+| **1. Plan** | `intent.md`: what you want and why, in your words |
+| **2. Design** | `spec.md`: numbered rules for how it must behave |
+| **3. Build** | `plan.md` that **you** approve, then the code |
+| **4. Test** | real test output, pasted into `plan.md` |
+| 5. Deploy · 6. Maintain | not covered yet |
+| ➕ **Extra** | `progress/log.md`: notes so the next session knows where to start |
+
+---
+
 ## ⚖️ Before and after
 
-|  | ❌ Without `sdlc` | ✅ With `sdlc` |
+|  | ❌ Without the plugin | ✅ With the plugin |
 |---|---|---|
 | **Starting work** | Claude jumps straight into code | Claude asks what you want, then writes it down |
 | **Big changes** | You find out what it did after it did it | You read and approve a plan first |
@@ -117,7 +141,7 @@ flowchart LR
     class D build
     class E test
     class F log
-    linkStyle 2 stroke:#f59e0b,stroke-width:4px
+    linkStyle 2 stroke:#D97757,stroke-width:4px
 ```
 
 Each step writes one small file. You say yes before the next step starts.
@@ -222,14 +246,6 @@ A little, on purpose. For a small fix you can make a folder with only <code>plan
 <summary><b>What about projects where I don't want it?</b></summary>
 <br>
 It does nothing there. The hooks only act in projects that have <code>.claude/sdlc.json</code>.
-</details>
-
-<details>
-<summary><b>Where do the ideas come from?</b></summary>
-<br>
-From stages 1–4 (Plan, Design, Build, Test) of Anthropic's free course,
-<a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">AI-native SDLC playbook</a>.
-The progress log is an extra.
 </details>
 
 ---
