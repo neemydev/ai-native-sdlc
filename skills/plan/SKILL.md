@@ -1,0 +1,55 @@
+---
+name: plan
+description: Make the build plan for an approved spec in plan mode (stage 3), then build and test it after the user approves the plan (stage 4). Use with a spec folder like specs/003-password-reset.
+argument-hint: "<spec folder>"
+---
+
+# Plan, then build and test
+
+Spec folder: $ARGUMENTS (if empty, use `/sdlc:status` to find the newest folder and ask the user)
+
+## 1. Check the earlier steps
+
+- `intent.md` and `spec.md` in the folder must both say Status `Approved`.
+  If not, stop and say which one is missing. (A tiny fix may have only `plan.md`; then skip this.)
+
+## 2. Plan (stage 3) — in plan mode
+
+Enter plan mode (read-only). Read the spec, the code it touches, and the current docs
+for any library involved (see `.claude/rules/sdlc.md`).
+
+Propose a plan with the sections of `${CLAUDE_PLUGIN_ROOT}/templates/plan.md`:
+- **Files that change**, **Order of work**, **Risks**.
+- **Proof**: the exact test command, and a list of tests, each pointing to a requirement (R1, R2 …).
+  Every plan has tests.
+- Write it so someone who never saw this chat could build it.
+
+Explain the plan in plain words so the user can question it. Change it until they agree.
+
+## 3. Save the plan and hand over the key
+
+After the user agrees, write `plan.md` in the folder with Status `Draft`.
+
+Then tell the user: **"Please change the Status line in plan.md to `Approved` yourself.
+Only you can do that. The code stays locked until you do."**
+Never set it to `Approved` yourself. Wait until the file says `Approved`.
+
+## 4. Build (stage 4)
+
+- Follow the plan step by step. Explain each part briefly as you go.
+- A bug fix starts with a test that fails, then passes.
+- If the build has to differ from the plan, note it under "What changed from the plan, and why".
+
+## 5. Test
+
+- Run the test command from the plan. Paste the **real output** under "After building".
+- Then set Status to `Built`.
+- Ask the user to try it. Set Status to `Tested` only after they say it works.
+  `Tested` closes the plan; new work needs a new plan.
+- Never say "done" without showing passing test output.
+
+## 6. Finish
+
+When the plan is `Tested`:
+- Give a ready-to-copy commit message (one commit for this spec). The user commits.
+- Suggest `/sdlc:log-progress`.

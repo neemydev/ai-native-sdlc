@@ -1,0 +1,16 @@
+{
+  "name": "neemydev",
+  "owner": {
+    "name": "neemydev"
+  },
+  "metadata": {
+    "description": "Claude Code plugins by neemydev."
+  },
+  "plugins": [
+    {
+      "name": "sdlc",
+      "source": "./",
+      "description": "Spec-first AI-native SDLC workflow: intent → spec → plan → build → test → progress log, with a plan-approval gate."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "sdlc",
+  "version": "0.1.0",
+  "description": "Spec-first AI-native SDLC workflow: intent → spec → plan → build → test → progress log, with a plan-approval gate.",
+  "author": {
+    "name": "neemydev"
+  },
+  "homepage": "https://github.com/neemydev/ai-native-sdlc",
+  "repository": "https://github.com/neemydev/ai-native-sdlc",
+  "license": "MIT",
+  "keywords": ["sdlc", "spec-driven", "workflow", "hooks"]
+}
