@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="sdlc: make Claude Code think before it codes. Intent, Spec, Plan, you approve, Build, Test, Log.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.55" stop-color="#4c1d95"/>
+      <stop offset="1" stop-color="#9a3412"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.5" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .pill { font-size: 24px; font-weight: 700; fill: #0f172a; }
+  </style>
+
+  <rect width="1200" height="380" rx="24" fill="url(#bg)"/>
+  <circle cx="1080" cy="60" r="140" fill="#f472b6" opacity="0.12"/>
+  <circle cx="120" cy="340" r="160" fill="#38bdf8" opacity="0.10"/>
+
+  <text x="600" y="128" text-anchor="middle" font-size="96" font-weight="800" fill="url(#title)">sdlc</text>
+  <text x="600" y="178" text-anchor="middle" font-size="30" fill="#f5f3ff">Make Claude Code think before it codes.</text>
+
+  <!-- step pills -->
+  <rect x="60"  y="222" width="150" height="56" rx="28" fill="#38bdf8"/>
+  <text x="135" y="259" text-anchor="middle" class="pill">Intent</text>
+  <rect x="246" y="222" width="150" height="56" rx="28" fill="#a78bfa"/>
+  <text x="321" y="259" text-anchor="middle" class="pill">Spec</text>
+  <rect x="432" y="222" width="150" height="56" rx="28" fill="#fb7185"/>
+  <text x="507" y="259" text-anchor="middle" class="pill">Plan</text>
+  <rect x="618" y="222" width="150" height="56" rx="28" fill="#fb923c"/>
+  <text x="693" y="259" text-anchor="middle" class="pill">Build</text>
+  <rect x="804" y="222" width="150" height="56" rx="28" fill="#4ade80"/>
+  <text x="879" y="259" text-anchor="middle" class="pill">Test</text>
+  <rect x="990" y="222" width="150" height="56" rx="28" fill="#facc15"/>
+  <text x="1065" y="259" text-anchor="middle" class="pill">Log</text>
+
+  <!-- arrows -->
+  <g fill="#e9d5ff">
+    <polygon points="216,243 232,250 216,257"/>
+    <polygon points="402,243 418,250 402,257"/>
+    <polygon points="774,243 790,250 774,257"/>
+    <polygon points="960,243 976,250 960,257"/>
+  </g>
+  <polygon points="586,240 608,250 586,260" fill="#fde68a"/>
+  <text x="600" y="210" text-anchor="middle" font-size="17" font-weight="700" fill="#fde68a">you approve</text>
+
+  <text x="600" y="338" text-anchor="middle" font-size="20" fill="#c4b5fd">A Claude Code plugin  ·  spec first  ·  plans approved by a human</text>
+</svg>

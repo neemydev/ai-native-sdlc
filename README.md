@@ -1,38 +1,43 @@
 <div align="center">
 
-# sdlc
+<img src="assets/banner.svg" alt="sdlc: make Claude Code think before it codes. Intent, Spec, Plan, you approve, Build, Test, Log." width="100%">
 
-**Make Claude Code think before it codes.**
+<br>
 
-A Claude Code plugin that turns every change into small, approved steps:<br>
+[![Tests](https://img.shields.io/github/actions/workflow/status/neemydev/ai-native-sdlc/test.yml?branch=main&style=for-the-badge&label=tests&logo=githubactions&logoColor=white)](https://github.com/neemydev/ai-native-sdlc/actions/workflows/test.yml)
+[![Version](https://img.shields.io/badge/version-0.1.0-8b5cf6?style=for-the-badge)](CHANGELOG.md)
+[![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://docs.claude.com/en/docs/claude-code/plugins)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](LICENSE)
+
+**A Claude Code plugin that turns every change into small, approved steps:**<br>
 idea → spec → plan → code → tests → notes for next time.
 
-[![Tests](https://github.com/neemydev/ai-native-sdlc/actions/workflows/test.yml/badge.svg)](https://github.com/neemydev/ai-native-sdlc/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue)](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[Install](#install) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Safety gate](#safety-gate) · [FAQ](#faq)
 
 </div>
 
 ---
 
-## The idea in 10 seconds
+## ✨ The idea in 10 seconds
 
 You ask Claude for a feature. Before it writes any code, it:
 
-1. writes down **what you want and why**, and you check it;
-2. writes down **how it must behave**, and you check it;
-3. writes **a plan**, and **you** approve it.
+1. 🔵 writes down **what you want and why**, and you check it;
+2. 🟣 writes down **how it must behave**, and you check it;
+3. 🔴 writes **a plan**, and **you** approve it.
 
-Only then can it touch your code. When it says "done", it shows real test output.
+Only then can it touch your code. When it says "done", it shows real test output. 🟢
 
-**The key part:** Claude *cannot* approve its own plan. A small script blocks it.
-A human always turns the key.
+> [!IMPORTANT]
+> **Claude cannot approve its own plan.** A small script blocks it.
+> A human always turns the key.
 
 ---
 
-## Before and after
+## ⚖️ Before and after
 
-|  | Without `sdlc` | With `sdlc` |
+|  | ❌ Without `sdlc` | ✅ With `sdlc` |
 |---|---|---|
 | **Starting work** | Claude jumps straight into code | Claude asks what you want, then writes it down |
 | **Big changes** | You find out what it did after it did it | You read and approve a plan first |
@@ -42,7 +47,9 @@ A human always turns the key.
 
 ---
 
-## Install
+<a id="install"></a>
+
+## 📦 Install
 
 Run these two lines inside Claude Code:
 
@@ -54,12 +61,15 @@ Run these two lines inside Claude Code:
 The first line tells Claude Code where to find the plugin (this GitHub repo).
 The second line installs it.
 
-**You need:** Claude Code, and `python3` (version 3.9 or newer) for the safety scripts.
-Tested on macOS and Linux. Windows is not tested yet.
+> [!NOTE]
+> **You need:** Claude Code, and `python3` (version 3.9 or newer) for the safety scripts.
+> Tested on macOS and Linux. Windows is not tested yet.
 
 ---
 
-## Quick start
+<a id="quick-start"></a>
+
+## 🚀 Quick start
 
 Open your project in Claude Code and run:
 
@@ -78,36 +88,53 @@ Now start your first feature:
 
 From here, Claude leads you through each step.
 
+> [!TIP]
+> Lost? Run `/sdlc:status`. It shows where every piece of work stands and what to run next.
+
 ---
 
-## How it works
+<a id="how-it-works"></a>
+
+## 🔄 How it works
 
 ```mermaid
 flowchart LR
-    A["1 · Intent<br/><i>what & why</i>"] --> B["2 · Spec<br/><i>how it behaves</i>"]
-    B --> C["3 · Plan<br/><i>files, order, proof</i>"]
-    C -->|"you approve"| D["4 · Build"]
-    D --> E["5 · Test<br/><i>real output</i>"]
-    E --> F["6 · Log<br/><i>notes for next time</i>"]
+    A["🔵 Intent<br/><i>what & why</i>"] --> B["🟣 Spec<br/><i>how it behaves</i>"]
+    B --> C["🔴 Plan<br/><i>files, order, proof</i>"]
+    C -->|"🔑 you approve"| D["🟠 Build"]
+    D --> E["🟢 Test<br/><i>real output</i>"]
+    E --> F["🟡 Log<br/><i>notes for next time</i>"]
+
+    classDef intent fill:#38bdf8,stroke:#0284c7,color:#0f172a
+    classDef spec   fill:#a78bfa,stroke:#7c3aed,color:#0f172a
+    classDef plan   fill:#fb7185,stroke:#e11d48,color:#0f172a
+    classDef build  fill:#fb923c,stroke:#ea580c,color:#0f172a
+    classDef test   fill:#4ade80,stroke:#16a34a,color:#0f172a
+    classDef log    fill:#facc15,stroke:#ca8a04,color:#0f172a
+    class A intent
+    class B spec
+    class C plan
+    class D build
+    class E test
+    class F log
+    linkStyle 2 stroke:#f59e0b,stroke-width:4px
 ```
 
 Each step writes one small file. You say yes before the next step starts.
 
 | Step | Command | File it writes | Who says yes |
 |---|---|---|---|
-| 1. Intent | `/sdlc:new-spec <idea>` | `intent.md` | You |
-| 2. Spec | (same command) | `spec.md` | You |
-| 3. Plan | `/sdlc:plan <spec folder>` | `plan.md` | **You**, by editing the file |
-| 4. Build | (same command) | your code | Only allowed while a plan is approved |
-| 5. Test | (same command) | test output, pasted into `plan.md` | — |
-| 6. Log | `/sdlc:log-progress` | `progress/log.md` | — |
-
-Lost? Run `/sdlc:status`. It shows where every piece of work stands and what to run next.
+| 🔵 **1. Intent** | `/sdlc:new-spec <idea>` | `intent.md` | You |
+| 🟣 **2. Spec** | (same command) | `spec.md` | You |
+| 🔴 **3. Plan** | `/sdlc:plan <spec folder>` | `plan.md` | **You**, by editing the file |
+| 🟠 **4. Build** | (same command) | your code | Only allowed while a plan is approved |
+| 🟢 **5. Test** | (same command) | test output, pasted into `plan.md` | — |
+| 🟡 **6. Log** | `/sdlc:log-progress` | `progress/log.md` | — |
 
 You don't need to remind Claude about any of this. In a project that is set up,
 Claude loads the workflow rules by itself when you ask for a change.
 
-### Example: what a feature folder looks like
+### 📁 Example: what a feature folder looks like
 
 ```
 specs/
@@ -119,30 +146,34 @@ specs/
 
 ---
 
-## The safety gate
+<a id="safety-gate"></a>
+
+## 🛡️ The safety gate
 
 Rules on paper are easy to forget. So the plugin adds two **hooks**
 (small scripts that Claude Code runs at fixed moments).
 
 ### 1. The plan gate: runs before Claude creates or edits any file
 
-- Your code folders can only change while a plan is **open**.
-- A plan moves one step at a time:
+Your code folders can only change while a plan is **open**.
+A plan moves one step at a time, and only you can approve it:
 
-  ```
-  Draft  →  Approved  →  Built  →  Tested
-          ↑
-     only YOU can do this step
-  ```
+```diff
+  Plan status:   Draft  →  Approved  →  Built  →  Tested
 
-- "Open" means `Approved` or `Built`. Once a plan is `Tested`, it is closed, and new work needs a new plan.
++ You:           Draft → Approved           allowed
+- Claude:        Draft → Approved           blocked
++ Claude:        Approved → Built → Tested  allowed
+```
+
+- **Open** means `Approved` or `Built`. Once a plan is `Tested`, it is closed, and new work needs a new plan.
 - Only you can edit `.claude/sdlc.json`, the file that turns the gate on.
 
 When the gate blocks something, Claude sees a clear message and knows what to do next:
 
-```
-Blocked by sdlc: no open plan. Code in src/ needs a plan.md with Status Approved or Built
-(plans found: 001-login-page=tested). Run /sdlc:new-spec or /sdlc:plan.
+```diff
+- Blocked by sdlc: no open plan. Code in src/ needs a plan.md with Status Approved or Built
+- (plans found: 001-login-page=tested). Run /sdlc:new-spec or /sdlc:plan.
 ```
 
 ### 2. The session note: runs when a session starts
@@ -150,13 +181,14 @@ Blocked by sdlc: no open plan. Code in src/ needs a plan.md with Status Approved
 Claude gets a short note: the rules, which plan is open, and the "Next" lines from your
 progress log. So every session starts where the last one stopped.
 
+> [!WARNING]
 > **Known limit:** the gate watches Claude's file tools, not shell commands.
 > Claude could still write a file through a shell command. The workflow rules tell it
 > not to, but the hook can't stop it.
 
 ---
 
-## What setup adds to your project
+## 🗂️ What setup adds to your project
 
 ```
 .claude/sdlc.json        turns the workflow on, and lists the code folders to guard
@@ -170,30 +202,44 @@ Commit these files, so everyone on your team gets the same workflow.
 
 ---
 
-## FAQ
+<a id="faq"></a>
 
-**Does it work with any language?**
+## ❓ FAQ
+
+<details>
+<summary><b>Does it work with any language?</b></summary>
+<br>
 Yes. The plugin only looks at file paths and plan files. It doesn't care what your code is written in.
+</details>
 
-**Does it slow down tiny fixes?**
-A little, on purpose. For a small fix you can make a folder with only `plan.md`, and skip the intent and spec.
+<details>
+<summary><b>Does it slow down tiny fixes?</b></summary>
+<br>
+A little, on purpose. For a small fix you can make a folder with only <code>plan.md</code>, and skip the intent and spec.
+</details>
 
-**What about projects where I don't want it?**
-It does nothing there. The hooks only act in projects that have `.claude/sdlc.json`.
+<details>
+<summary><b>What about projects where I don't want it?</b></summary>
+<br>
+It does nothing there. The hooks only act in projects that have <code>.claude/sdlc.json</code>.
+</details>
 
-**Where do the ideas come from?**
+<details>
+<summary><b>Where do the ideas come from?</b></summary>
+<br>
 From stages 1–4 (Plan, Design, Build, Test) of Anthropic's free course,
-[AI-native SDLC playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook).
+<a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">AI-native SDLC playbook</a>.
 The progress log is an extra.
+</details>
 
 ---
 
-## Turning it off
+## 🔌 Turning it off
 
 - **In one project:** delete `.claude/sdlc.json`.
 - **Everywhere:** run `/plugin uninstall sdlc@neemydev`.
 
-## Updating
+## ⬆️ Updating
 
 ```
 /plugin marketplace update neemydev
@@ -204,7 +250,7 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-## Working on this plugin
+## 🛠️ Working on this plugin
 
 ```bash
 uv run pytest                      # run all tests
@@ -214,9 +260,9 @@ claude --plugin-dir .              # try your local copy in a session
 
 How it was designed: [docs/design.md](docs/design.md). How it was built: [docs/plan.md](docs/plan.md).
 
-Issues and pull requests are welcome.
+Issues and pull requests are welcome. 💜
 
-## License
+## 📄 License
 
 MIT. See [LICENSE](LICENSE).
 
