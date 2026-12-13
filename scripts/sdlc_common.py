@@ -137,6 +137,25 @@ def read_status(text: str) -> str | None:
     return found.group(1).lower() if found else None
 
 
+def plan_file(key: str) -> str:
+    """A find_plans() key as the plan's path: '001-a' -> 'specs/001-a/plan.md'."""
+    return "specs/plan.md" if key == "plan.md" else f"specs/{key}/plan.md"
+
+
+def is_plan_file(key: str) -> bool:
+    """key is a path_key'd path relative to its root."""
+    parts = key.split("/")
+    return len(parts) >= 2 and parts[0] == "specs" and parts[-1] == "plan.md"
+
+
+def split_worktree(rel: str) -> tuple[str, str]:
+    """'.claude/worktrees/w1/src/a.py' -> ('.claude/worktrees/w1', 'src/a.py')."""
+    parts = rel.split("/")
+    if len(parts) >= 4 and path_key(parts[0]) == ".claude" and path_key(parts[1]) == "worktrees":
+        return "/".join(parts[:3]), "/".join(parts[3:])
+    return "", rel
+
+
 def find_plans(root: Path) -> dict[str, str]:
     """Every plan.md under specs/ -> its status ('missing' if no status line).
 

@@ -7,7 +7,7 @@ from conftest import REPO
 def test_plugin_manifest():
     data = json.loads((REPO / ".claude-plugin/plugin.json").read_text())
     assert data["name"] == "sdlc"
-    assert data["version"] == "0.2.0"
+    assert data["version"] == "0.3.0"
     assert data["license"] == "MIT"
     assert data["description"].strip()
 

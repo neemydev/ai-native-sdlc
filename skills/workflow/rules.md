@@ -37,3 +37,11 @@ This project's own facts (which docs, test command, code folders) are in `.claud
 7. **The user commits.**
    Suggest one commit per spec, when its plan is `Tested`, with a ready-to-copy message.
    Don't commit or push unless the user asks.
+
+8. **One piece of work per session.**
+   A long session gets expensive (the whole chat is sent again with every message)
+   and less focused. The files hold the memory, not the chat.
+   - When a plan becomes `Tested`, or the user switches to unrelated work, suggest:
+     `/sdlc:log-progress`, then `/clear` (or a new chat).
+   - A new session doesn't need to read the whole codebase: read the open plan's
+     "Read first" list and the latest progress "Next" lines, then only what the task needs.

@@ -8,7 +8,7 @@
 <br>
 
 [![Tests](https://img.shields.io/github/actions/workflow/status/neemydev/ai-native-sdlc/test.yml?branch=main&style=flat-square&label=tests&logo=githubactions&logoColor=white)](https://github.com/neemydev/ai-native-sdlc/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-0.2.0-555?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-555?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square&logo=claude&logoColor=white)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
@@ -16,7 +16,7 @@
 **Anthropic's [AI-native SDLC playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook), packaged as a Claude Code plugin.**<br>
 Every change goes through small steps you approve: idea → spec → plan → code → tests → notes for next time.
 
-[Playbook](#playbook) · [Install](#install) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Safety gate](#safety-gate) · [FAQ](#faq)
+[Playbook](#playbook) · [Install](#install) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Safety gate](#safety-gate) · [Fresh sessions](#fresh-sessions) · [FAQ](#faq)
 
 </div>
 
@@ -175,8 +175,8 @@ specs/
 
 ## 🛡️ The safety gate
 
-Rules on paper are easy to forget. So the plugin adds three **hooks**
-(small scripts that Claude Code runs at fixed moments).
+Rules on paper are easy to forget. So the plugin adds **hooks**
+(small scripts that Claude Code runs at fixed moments). Two of them keep you safe.
 
 ### 1. The plan gate: runs before Claude creates or edits any file
 
@@ -226,11 +226,6 @@ to `.claude/sdlc.json` yourself (Claude can't edit that file):
 "protect_env": false
 ```
 
-### 3. The session note: runs when a session starts
-
-Claude gets a short note: the rules, which plan is open, and the "Next" lines from your
-progress log. So every session starts where the last one stopped.
-
 > [!WARNING]
 > **Known limits:**
 > - The plan gate watches Claude's file tools, not shell commands. Claude could still
@@ -238,6 +233,38 @@ progress log. So every session starts where the last one stopped.
 > - The `.env` guard catches commands that *name* a `.env` file. A tricky command like
 >   `cat .e*`, or one that searches every file in the project, can still get through.
 >   Keep `.env` in your `.gitignore` too.
+
+---
+
+<a id="fresh-sessions"></a>
+
+## 🧹 Fresh sessions, not one giant session
+
+**Every message you send makes Claude read the whole conversation again.** So a session that
+has run all day costs more with every message, and Claude gets less focused. Compacting
+(`/compact`, squeezing the chat into a summary) helps a bit, but it loses detail.
+
+The cheap way: **one session per piece of work.** The files remember, so the chat doesn't have to.
+
+```diff
+- One giant session:  build 001 → build 002 → fix bug → /compact → build 003 → /compact …
++ Fresh sessions:     build 001 → /sdlc:log-progress → /clear → build 002 → /sdlc:log-progress → /clear …
+```
+
+The plugin helps at each step:
+
+| When | What the plugin does |
+|---|---|
+| A plan becomes `Tested` | Claude suggests: "run `/sdlc:log-progress`, then `/clear`" |
+| You run `/sdlc:log-progress` | It saves Done / Learned / Next, then tells you it's safe to `/clear` |
+| A new session starts | Claude gets a short note: the rules, the open plan's file ("start here"), and your last "Next" lines |
+| Each plan | has a **Read first** list: the few files a new session opens. No need to re-read the whole codebase |
+| You compact anyway | The plugin tells the summary what to keep: the open plan, the current step, the last test result, and decisions not yet saved in files |
+| Right after a compact | Claude is told details may be missing: re-read the plan, and suggest a fresh session at the next stop |
+
+> [!TIP]
+> Run `/context` to see how full the current session is. If it's big and your piece of work is done,
+> `/sdlc:log-progress` and `/clear` beat another `/compact`.
 
 ---
 

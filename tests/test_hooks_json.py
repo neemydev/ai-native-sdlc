@@ -44,6 +44,20 @@ def test_env_guard_matcher_covers_read_search_and_shell():
         "Read", "Edit", "Write", "MultiEdit", "NotebookEdit", "Grep", "Glob", "Bash"}
 
 
+def test_post_tool_use_runs_plan_done_on_file_edits():
+    post = [g for e, g, _ in all_commands() if e == "PostToolUse"]
+    assert len(post) == 1
+    assert set(post[0]["matcher"].split("|")) == {"Edit", "Write", "MultiEdit"}
+    assert "plan_done.py" in post[0]["hooks"][0]["command"]
+
+
+def test_pre_compact_runs_compact_notes_for_manual_and_auto():
+    pre = [g for e, g, _ in all_commands() if e == "PreCompact"]
+    assert len(pre) == 1
+    assert "matcher" not in pre[0]  # no matcher = both /compact and auto-compact
+    assert "compact_notes.py" in pre[0]["hooks"][0]["command"]
+
+
 def test_session_start_runs_status_script():
     start = [h for e, _, h in all_commands() if e == "SessionStart"]
     assert len(start) == 1
@@ -70,3 +84,7 @@ def test_commands_work_from_path_with_space(tmp_path):
     assert results["env_guard.py"].returncode == 0, results["env_guard.py"].stderr
     assert results["session_status.py"].returncode == 0
     assert "sdlc workflow" in results["session_status.py"].stdout
+    # The new scripts ran too (a missing file would exit 2).
+    assert results["plan_done.py"].returncode == 0, results["plan_done.py"].stderr
+    assert results["compact_notes.py"].returncode == 0, results["compact_notes.py"].stderr
+    assert "sdlc" in results["compact_notes.py"].stdout

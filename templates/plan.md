@@ -8,6 +8,11 @@
 > Only the user changes Status to Approved. Code is blocked until then.
 > Written so someone who never saw the chat could build it.
 
+## Read first
+The 3–6 files a fresh session should open before working on this plan
+(the spec, the main code files, the test file). Nothing else needs reading.
+-
+
 ## Files that change
 | File | New or changed | What it does |
 |---|---|---|

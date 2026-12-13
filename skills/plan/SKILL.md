@@ -19,6 +19,9 @@ Enter plan mode (read-only). Read the spec, the code it touches, and the current
 for any library involved (see `.claude/rules/sdlc.md`).
 
 Propose a plan with the sections of `${CLAUDE_PLUGIN_ROOT}/templates/plan.md`:
+- **Read first**: the 3–6 files a fresh session must open to work on this plan
+  (the spec, the main code files, the test file). This lets any later session start
+  without re-reading the whole codebase.
 - **Files that change**, **Order of work**, **Risks**.
 - **Proof**: the exact test command, and a list of tests, each pointing to a requirement (R1, R2 …).
   Every plan has tests.
@@ -52,4 +55,4 @@ Never set it to `Approved` yourself. Wait until the file says `Approved`.
 
 When the plan is `Tested`:
 - Give a ready-to-copy commit message (one commit for this spec). The user commits.
-- Suggest `/sdlc:log-progress`.
+- Suggest `/sdlc:log-progress`, then `/clear` (or a new chat) before the next piece of work.

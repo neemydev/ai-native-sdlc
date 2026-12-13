@@ -27,6 +27,7 @@ from sdlc_common import (
     OPEN_STATUSES,
     find_plans,
     in_code_paths,
+    is_plan_file,
     load_config,
     path_key,
     project_root,
@@ -34,6 +35,7 @@ from sdlc_common import (
     read_status,
     read_text,
     relative_path,
+    split_worktree,
 )
 
 FILE_TOOLS = ("Edit", "Write", "MultiEdit", "NotebookEdit")
@@ -88,12 +90,6 @@ def text_after(tool: str, tool_input: dict, current: str | None) -> str | None:
     return text
 
 
-def is_plan_file(key: str) -> bool:
-    """key is a path_key'd path relative to its root."""
-    parts = key.split("/")
-    return len(parts) >= 2 and parts[0] == "specs" and parts[-1] == "plan.md"
-
-
 def check_plan_status(tool: str, tool_input: dict, path: Path) -> str | None:
     """Rule 2."""
     if tool not in ("Write", "Edit", "MultiEdit"):
@@ -134,14 +130,6 @@ def check_code_gate(rel: str, plan_roots: list[Path], code_paths: list[str]) -> 
         f"Blocked by sdlc: no open plan. Code in {top}/ needs a plan.md with Status "
         f"Approved or Built (plans found: {found}). Run /sdlc:new-spec or /sdlc:plan."
     )
-
-
-def split_worktree(rel: str) -> tuple[str, str]:
-    """'.claude/worktrees/w1/src/a.py' -> ('.claude/worktrees/w1', 'src/a.py')."""
-    parts = rel.split("/")
-    if len(parts) >= 4 and path_key(parts[0]) == ".claude" and path_key(parts[1]) == "worktrees":
-        return "/".join(parts[:3]), "/".join(parts[3:])
-    return "", rel
 
 
 def touches_plugin(raw: str, root: Path) -> bool:

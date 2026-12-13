@@ -13,6 +13,7 @@ from pathlib import Path
 from sdlc_common import (
     OPEN_STATUSES,
     find_plans,
+    plan_file,
     latest_next_lines,
     load_config,
     project_root,
@@ -23,9 +24,14 @@ from sdlc_common import (
 MAX_PLAN_LINES = 3
 
 
-def build_note(root: Path, config: dict) -> str:
+def build_note(root: Path, config: dict, source: str = "startup") -> str:
     code = ", ".join(config["code_paths"]) or "(no folders set)"
-    lines = [
+    lines = []
+    if source == "compact":
+        lines.append("This session was just compacted, so details may be missing: re-read the open "
+                     "plan.md before you continue, and at the next natural stop suggest "
+                     "/sdlc:log-progress, then /clear for a fresh session.")
+    lines += [
         "This project uses the sdlc workflow: intent → spec → plan → build → test → progress log.",
         f"Code in {code} needs a plan.md that a human approved (Status Approved or Built).",
         "Code that uses a library or outside service is checked against its current docs, not memory.",
@@ -35,7 +41,8 @@ def build_note(root: Path, config: dict) -> str:
         lines.append(".env files hold secret keys: never read, change or print them (.env.example is fine).")
     open_plans = [(n, s) for n, s in find_plans(root).items() if s in OPEN_STATUSES]
     if open_plans:
-        lines += [f"Open plan: {n} ({s})" for n, s in open_plans[:MAX_PLAN_LINES]]
+        lines += [f"Open plan: {n} ({s}). Start by reading {plan_file(n)}."
+                  for n, s in open_plans[:MAX_PLAN_LINES]]
         if len(open_plans) > MAX_PLAN_LINES:
             lines.append(f"…and {len(open_plans) - MAX_PLAN_LINES} more open plans.")
     else:
@@ -50,10 +57,12 @@ def build_note(root: Path, config: dict) -> str:
 
 def main() -> None:
     try:
-        root = project_root(read_hook_input())
+        hook_input = read_hook_input()
+        root = project_root(hook_input)
         config = load_config(root)
         if config is not None:
-            print(build_note(root, config))
+            source = hook_input.get("source")
+            print(build_note(root, config, source if isinstance(source, str) else "startup"))
     except Exception:  # never break a session start
         pass
     sys.exit(0)

@@ -32,3 +32,12 @@ Rules:
 - **Next** matters most: the next session reads it first. Make the first line the very next step.
 - If any spec's status changed but its file wasn't updated, update that Status line too
   (never to `Approved` for a plan: only the user does that).
+
+## Finish
+
+Tell the user, in plain words:
+- "Saved. It's safe to start fresh now: type `/clear` (or open a new chat)."
+- "The next session starts from this entry, so nothing is lost. A fresh session is cheaper
+  than one long one, and Claude stays focused."
+
+You can't run `/clear` yourself: only the user can.

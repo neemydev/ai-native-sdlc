@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 — 2026-12-13
+
+Helps people work in fresh sessions instead of one giant, expensive one.
+
+- New hook (PostToolUse): when a plan becomes `Tested`, Claude suggests `/sdlc:log-progress`,
+  then `/clear`.
+- New hook (PreCompact): tells the compaction summary what to keep (open plan, current step,
+  last test result, unsaved decisions). Never blocks compaction.
+- Session note: names the open plan's file ("start here"), and after a compact warns that
+  details may be missing and suggests a fresh session at the next stop.
+- `/sdlc:log-progress` ends by telling the user it's safe to `/clear`.
+- Plan template and `/sdlc:plan`: new **Read first** list, the few files a new session opens.
+- Workflow rule 8: one piece of work per session.
+
 ## 0.2.0 — 2026-12-13
 
 - New `.env` guard hook: blocks Claude from reading, changing, searching, listing or printing
