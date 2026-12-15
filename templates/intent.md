@@ -3,6 +3,7 @@
 **Status:** Draft  <!-- Draft → Approved -->
 **Author:** <name>
 **Date:** YYYY-MM-DD
+**Source:** conversation  <!-- or: specs/requirements/<name>.md step N | Jira <KEY> <link> -->
 
 > Stage 1 — PLAN. What we want and why, in the user's own words.
 > No technical design here. That comes in spec.md.

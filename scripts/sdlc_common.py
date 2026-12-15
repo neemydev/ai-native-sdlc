@@ -182,6 +182,20 @@ def find_plans(root: Path) -> dict[str, str]:
     return dict(sorted(plans.items()))
 
 
+def find_requirements(root: Path) -> list[str]:
+    """Requirements documents: the .md files right inside specs/requirements/.
+
+    Returned as sorted POSIX paths relative to root, e.g. ['specs/requirements/rag-chatbot.md'].
+    [] when the folder is missing or can't be read.
+    """
+    folder = root / "specs" / "requirements"
+    try:
+        names = [p.name for p in folder.iterdir() if p.is_file() and p.suffix.lower() == ".md"]
+    except OSError:
+        return []
+    return sorted(f"specs/requirements/{n}" for n in names)
+
+
 def latest_next_lines(root: Path, limit: int = 3) -> list[str]:
     """Bullet lines under the first **Next** heading of progress/log.md."""
     try:

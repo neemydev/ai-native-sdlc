@@ -16,6 +16,17 @@ specs/
 Bigger projects can group work by part: `specs/<part>/001-feature/`.
 Small fixes may use a folder with only `plan.md`.
 
+## Big ideas and Jira tickets
+
+- **A big idea** (a whole app or module): `/sdlc:discover <idea>` has a planning talk and writes
+  `specs/requirements/<name>.md`, with a numbered build order. Each step then becomes its own folder
+  with `/sdlc:new-spec step N`. The document stays true: changes are noted under "Changes".
+- **A Jira ticket:** `/sdlc:jira [KEY]` reads your assigned ticket (read only) and makes a folder
+  like `specs/007-PAY-123-refund-button/`. The Jira site and project are saved in
+  `.claude/sdlc-jira.json`.
+
+Either way, every folder still gets its own intent, with deeper questions about that piece.
+
 ## The steps
 
 | Step | File | Who writes | Who says yes |
@@ -26,7 +37,7 @@ Small fixes may use a folder with only `plan.md`.
 | 4. Build + test | code, and test output in plan.md | Claude | The hook allows code only while a plan is open |
 | 5. Log | progress/log.md | Claude | — |
 
-Commands: `/sdlc:new-spec` (steps 1–2), `/sdlc:plan` (steps 3–4), `/sdlc:log-progress`, `/sdlc:status`.
+Commands: `/sdlc:discover` (a big idea), `/sdlc:jira` (a Jira ticket), `/sdlc:new-spec` (steps 1–2), `/sdlc:plan` (steps 3–4), `/sdlc:log-progress`, `/sdlc:status`.
 
 ## Status words
 

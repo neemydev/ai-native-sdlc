@@ -42,6 +42,9 @@ Never set it to `Approved` yourself. Wait until the file says `Approved`.
 - Follow the plan step by step. Explain each part briefly as you go.
 - A bug fix starts with a test that fails, then passes.
 - If the build has to differ from the plan, note it under "What changed from the plan, and why".
+- If this spec came from a requirements document (`specs/requirements/`), and the plan, the build or the
+  tests change its bigger picture (a feature, a tool, the build order), update that document in the
+  same piece of work. Add a line under `## Changes`: the date, what changed, and why. Tell the user.
 
 ## 5. Test
 

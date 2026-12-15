@@ -13,6 +13,7 @@ from pathlib import Path
 from sdlc_common import (
     OPEN_STATUSES,
     find_plans,
+    find_requirements,
     plan_file,
     latest_next_lines,
     load_config,
@@ -47,6 +48,9 @@ def build_note(root: Path, config: dict, source: str = "startup") -> str:
             lines.append(f"…and {len(open_plans) - MAX_PLAN_LINES} more open plans.")
     else:
         lines.append("Open plan: none.")
+    docs = find_requirements(root)
+    if docs:
+        lines.append(f"Requirements: {', '.join(docs)} (see Build order).")
     next_lines = latest_next_lines(root)
     if next_lines:
         lines.append('Last progress "Next":')

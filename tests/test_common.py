@@ -9,6 +9,7 @@ import pytest
 from sdlc_common import (
     OPEN_STATUSES,
     find_plans,
+    find_requirements,
     in_code_paths,
     latest_next_lines,
     load_config,
@@ -202,3 +203,16 @@ def test_latest_next_lines_no_log(tmp_path):
 def test_in_code_paths_ignores_case():
     assert in_code_paths("SRC/App.py", ["src"]) is True
     assert in_code_paths("Specs/a/plan.md", ["specs"]) is False
+
+
+def test_find_requirements(tmp_path):
+    assert find_requirements(tmp_path) == []
+    req = tmp_path / "specs" / "requirements"
+    req.mkdir(parents=True)
+    (req / "rag-chatbot.md").write_text("# Requirements")
+    (req / "a.md").write_text("# Requirements")
+    (req / "notes.txt").write_text("x")
+    (req / "old").mkdir()
+    (req / "old" / "b.md").write_text("x")
+    assert find_requirements(tmp_path) == ["specs/requirements/a.md",
+                                           "specs/requirements/rag-chatbot.md"]

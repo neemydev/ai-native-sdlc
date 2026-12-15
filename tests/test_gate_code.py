@@ -134,3 +134,9 @@ def test_config_name_in_other_case_blocked(tmp_path):
 def test_code_path_in_other_case_gated(tmp_path):
     root = make_project(tmp_path)
     assert run_hook(GATE, write_call(root, "SRC/app.py"), root)[0] == 2
+
+
+@pytest.mark.parametrize("rel", ["specs/requirements/rag-chatbot.md", ".claude/sdlc-jira.json"])
+def test_new_workflow_files_allowed_without_open_plan(tmp_path, rel):
+    root = make_project(tmp_path)
+    assert run_hook(GATE, write_call(root, rel), root)[0] == 0

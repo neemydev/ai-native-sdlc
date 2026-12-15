@@ -8,7 +8,7 @@
 <br>
 
 [![Tests](https://img.shields.io/github/actions/workflow/status/neemydev/ai-native-sdlc/test.yml?branch=main&style=flat-square&label=tests&logo=githubactions&logoColor=white)](https://github.com/neemydev/ai-native-sdlc/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-0.3.0-555?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.0-555?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square&logo=claude&logoColor=white)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
@@ -16,7 +16,7 @@
 **Anthropic's [AI-native SDLC playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook), packaged as a Claude Code plugin.**<br>
 Every change goes through small steps you approve: idea → spec → plan → code → tests → notes for next time.
 
-[Playbook](#playbook) · [Install](#install) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Safety gate](#safety-gate) · [Fresh sessions](#fresh-sessions) · [FAQ](#faq)
+[Playbook](#playbook) · [Install](#install) · [Quick start](#quick-start) · [Big ideas & Jira](#big-ideas-and-jira) · [How it works](#how-it-works) · [Safety gate](#safety-gate) · [Fresh sessions](#fresh-sessions) · [FAQ](#faq)
 
 </div>
 
@@ -118,6 +118,69 @@ From here, Claude leads you through each step.
 
 ---
 
+<a id="big-ideas-and-jira"></a>
+
+## 🧭 Start from a big idea or a Jira ticket
+
+### A big idea: plan it first
+
+Want to build a whole app, like a production RAG chatbot? Plan it with Claude first:
+
+```
+/sdlc:discover rag chatbot
+```
+
+Claude asks you questions, one at a time, like a sharp colleague.
+What it is, who uses it, which tools (uv, database, …), what is out of scope.
+It writes everything into `specs/requirements/rag-chatbot.md`, ending with a numbered **build order**:
+
+```
+1. Project setup (uv, .env.example, database)
+2. Load and split documents
+3. Store embeddings
+...
+```
+
+Already planned it somewhere else? Give Claude the file: `/sdlc:discover my-plan.pdf`.
+It reads it and asks only about the gaps.
+
+Then build it one step at a time:
+
+```
+/sdlc:new-spec step 1
+```
+
+Each step still gets its own intent, with **deeper** questions about that one step, then a spec and a plan.
+When a step teaches you something new, Claude updates the requirements document and notes what changed.
+
+> [!NOTE]
+> `/sdlc:discover` works before `/sdlc:setup` too. Setup then reads the document to suggest your code folders.
+
+### A Jira ticket: start from your assigned work
+
+```
+/sdlc:jira
+```
+
+Claude lists your open Jira tickets. You pick one. Or name it straight away: `/sdlc:jira PAY-123`.
+Claude reads the ticket, asks deeper questions about the gaps, and makes a normal spec folder,
+like `specs/007-PAY-123-refund-button/`.
+
+> [!IMPORTANT]
+> **Jira is read only.** Claude never changes anything in Jira. If the work now differs from the
+> ticket, it tells you what to update.
+
+It needs Atlassian's Jira connection (an MCP server) in Claude Code:
+
+```
+claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp
+```
+
+Then run `/mcp` in a session to sign in. The first time, Claude asks for your Jira site and project,
+and saves them in `.claude/sdlc-jira.json` (no passwords or tokens). Commit it, so your team skips this step.
+
+---
+
 <a id="how-it-works"></a>
 
 ## 🔄 How it works
@@ -149,7 +212,8 @@ Each step writes one small file. You say yes before the next step starts.
 
 | Step | Command | File it writes | Who says yes |
 |---|---|---|---|
-| 🔵 **1. Intent** | `/sdlc:new-spec <idea>` | `intent.md` | You |
+| 🧭 **0. Discover** (big ideas only) | `/sdlc:discover <idea>` | `specs/requirements/<name>.md` | You |
+| 🔵 **1. Intent** | `/sdlc:new-spec <idea>`, `/sdlc:new-spec step N` or `/sdlc:jira` | `intent.md` | You |
 | 🟣 **2. Spec** | (same command) | `spec.md` | You |
 | 🔴 **3. Plan** | `/sdlc:plan <spec folder>` | `plan.md` | **You**, by editing the file |
 | 🟠 **4. Build** | (same command) | your code | Only allowed while a plan is approved |
@@ -296,6 +360,18 @@ Yes. The plugin only looks at file paths and plan files. It doesn't care what yo
 <summary><b>Does it slow down tiny fixes?</b></summary>
 <br>
 A little, on purpose. For a small fix you can make a folder with only <code>plan.md</code>, and skip the intent and spec.
+</details>
+
+<details>
+<summary><b>I already planned my app in a chat. Can I use that?</b></summary>
+<br>
+Yes. Save it as a PDF or Markdown file and run <code>/sdlc:discover my-plan.pdf</code>. Claude reads it, asks only about the gaps, and turns it into a requirements document with a build order.
+</details>
+
+<details>
+<summary><b>Can Claude change my Jira tickets?</b></summary>
+<br>
+No. <code>/sdlc:jira</code> is read only. It reads tickets and never creates, edits, comments on or moves them.
 </details>
 
 <details>

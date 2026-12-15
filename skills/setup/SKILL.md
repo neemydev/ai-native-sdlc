@@ -18,7 +18,11 @@ exactly what to change by hand if they want different code folders. Then stop.
 ## 2. Which folders hold code?
 
 Look at the top-level folders and files (package files, lock files, source folders).
+If `specs/requirements/` has a document (made with `/sdlc:discover`), read its
+"Tools and services" and "Build order": they say which folders the project will have.
 Suggest the folders that hold code and tests, for example `src/` and `tests/`.
+In an empty folder with no requirements document, suggest `src/` and `tests/`, and say
+they can be changed later by hand in `.claude/sdlc.json`.
 Don't suggest `specs/`, `progress/`, `docs/` or `.claude/` (they are never guarded).
 Ask the user to confirm or change the list.
 
@@ -38,7 +42,7 @@ Create only files that don't exist yet. Never overwrite. CLAUDE.md is not touche
 |---|---|
 | `.claude/rules/sdlc.md` | `${CLAUDE_PLUGIN_ROOT}/templates/project-rules.md`, filled in with the answers |
 | `specs/README.md` | `${CLAUDE_PLUGIN_ROOT}/templates/specs-README.md` |
-| `progress/log.md` | `${CLAUDE_PLUGIN_ROOT}/templates/progress-log.md`, with a first entry: today's date, "Set up the sdlc workflow", Next: "Start the first feature with /sdlc:new-spec" |
+| `progress/log.md` | `${CLAUDE_PLUGIN_ROOT}/templates/progress-log.md`, with a first entry: today's date, "Set up the sdlc workflow", Next: "Start the first feature with /sdlc:new-spec" (or "Build step 1 with /sdlc:new-spec step 1" when `specs/requirements/` has a document) |
 | `.claude/sdlc.json` | write last: `{"version": 1, "code_paths": [<confirmed folders>]}` |
 
 Read each template with the Read tool, then write the new file.
@@ -54,4 +58,5 @@ Show the list of files you created. Tell the user:
 - To turn it off, they delete `.claude/sdlc.json`.
 - Suggest they commit these files, and give a ready-to-copy message:
   `Turn on the sdlc workflow`.
-- Next step: `/sdlc:new-spec <short idea>`.
+- Next step: `/sdlc:new-spec <short idea>`. If `specs/requirements/` has a document, the next step is
+  `/sdlc:new-spec step 1` instead.

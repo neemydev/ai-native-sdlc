@@ -5,7 +5,8 @@ from conftest import REPO
 from sdlc_common import read_status
 
 T = REPO / "templates"
-ALL = ["intent.md", "spec.md", "plan.md", "progress-log.md", "specs-README.md", "project-rules.md"]
+ALL = ["intent.md", "spec.md", "plan.md", "progress-log.md", "specs-README.md", "project-rules.md",
+       "requirements.md"]
 
 
 def text(name):
@@ -17,14 +18,23 @@ def test_template_exists_and_not_empty(name):
     assert text(name).strip()
 
 
-@pytest.mark.parametrize("name", ["intent.md", "spec.md", "plan.md"])
+@pytest.mark.parametrize("name", ["intent.md", "spec.md", "plan.md", "requirements.md"])
 def test_template_starts_as_draft(name):
     assert read_status(text(name)) == "draft"
 
 
 def test_intent_template_sections():
-    for h in ["## Problem", "## What I want", "## Who it affects", "## Limits", "## Open questions"]:
+    for h in ["**Source:**", "## Problem", "## What I want", "## Who it affects", "## Limits",
+              "## Open questions"]:
         assert h in text("intent.md"), h
+
+
+def test_requirements_template_sections():
+    t = text("requirements.md")
+    for h in ["**Source:**", "## Features", "## Tools and services", "## Build order",
+              "| Step | What | Covers | Jira | Spec folder |", "## Sources",
+              "## Open questions", "## Changes"]:
+        assert h in t, h
 
 
 def test_spec_template_has_numbered_requirements_sources_and_concerns():
@@ -48,7 +58,8 @@ def test_progress_log_template_shape():
 
 def test_specs_readme_explains_status_and_human_approval():
     t = text("specs-README.md")
-    for word in ["Draft", "Approved", "Built", "Tested", "only the user", "/sdlc:new-spec", "/sdlc:plan"]:
+    for word in ["Draft", "Approved", "Built", "Tested", "only the user", "/sdlc:new-spec", "/sdlc:plan",
+                 "specs/requirements/", "/sdlc:discover", "/sdlc:jira"]:
         assert word in t, word
 
 

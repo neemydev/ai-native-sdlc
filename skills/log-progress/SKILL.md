@@ -10,6 +10,10 @@ Extra note from the user: $ARGUMENTS
 
 If `progress/log.md` doesn't exist, create it from `${CLAUDE_PLUGIN_ROOT}/templates/progress-log.md` first.
 
+Before writing: did this session teach something that changes a requirements document in
+`specs/requirements/` (a feature, a tool, the build order)? If yes, and it isn't updated yet,
+update it now, with a line under `## Changes`.
+
 Add a new entry at the **top** of the log (below the header and the first `---`):
 
 ```markdown

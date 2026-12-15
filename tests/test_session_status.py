@@ -87,3 +87,18 @@ def test_broken_stdin_still_prints_note(tmp_path):
     code, out, _ = run_hook(NOTE, "", root)
     assert code == 0
     assert "sdlc workflow" in out
+
+
+def test_note_names_requirements_documents(tmp_path):
+    root = make_project(tmp_path)
+    req = root / "specs" / "requirements"
+    req.mkdir(parents=True)
+    (req / "rag-chatbot.md").write_text("# Requirements")
+    _, out, _ = run_hook(NOTE, START, root)
+    assert "Requirements: specs/requirements/rag-chatbot.md (see Build order)." in out
+
+
+def test_note_without_requirements_has_no_line(tmp_path):
+    root = make_project(tmp_path)
+    _, out, _ = run_hook(NOTE, START, root)
+    assert "Requirements:" not in out
