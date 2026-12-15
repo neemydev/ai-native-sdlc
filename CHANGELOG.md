@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1 — 2026-12-15
+
+`/sdlc:plan` costs less.
+
+- When `plan.md` already says Approved or Built, it skips planning and goes straight to the build.
+- It reads only the plan's "Read first" files, and checks a library's docs only for the calls the
+  plan uses.
+- It starts subagents only when a step has parts that can run at the same time.
+
 ## 0.4.0 — 2026-12-14
 
 Two new ways to start work. Every piece of work still gets its own approved intent.

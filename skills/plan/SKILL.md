@@ -8,6 +8,8 @@ argument-hint: "<spec folder>"
 
 Spec folder: $ARGUMENTS (if empty, use `/sdlc:status` to find the newest folder and ask the user)
 
+Shortcut: if `plan.md` already says Status `Approved` or `Built`, skip sections 1–3 and go to section 4.
+
 ## 1. Check the earlier steps
 
 - `intent.md` and `spec.md` in the folder must both say Status `Approved`.
@@ -15,8 +17,9 @@ Spec folder: $ARGUMENTS (if empty, use `/sdlc:status` to find the newest folder 
 
 ## 2. Plan (stage 3) — in plan mode
 
-Enter plan mode (read-only). Read the spec, the code it touches, and the current docs
-for any library involved (see `.claude/rules/sdlc.md`).
+Enter plan mode (read-only). Read the spec and the files the plan's "Read first" list names
+(for a new plan: the files the change touches). Check a library's current docs only for the
+calls the plan uses (see `.claude/rules/sdlc.md`).
 
 Propose a plan with the sections of `${CLAUDE_PLUGIN_ROOT}/templates/plan.md`:
 - **Read first**: the 3–6 files a fresh session must open to work on this plan
@@ -40,6 +43,7 @@ Never set it to `Approved` yourself. Wait until the file says `Approved`.
 ## 4. Build (stage 4)
 
 - Follow the plan step by step. Explain each part briefly as you go.
+- Don't start subagents unless a step has separate parts that can run at the same time.
 - A bug fix starts with a test that fails, then passes.
 - If the build has to differ from the plan, note it under "What changed from the plan, and why".
 - If this spec came from a requirements document (`specs/requirements/`), and the plan, the build or the
