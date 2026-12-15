@@ -8,7 +8,7 @@
 <br>
 
 [![Tests](https://img.shields.io/github/actions/workflow/status/neemydev/ai-native-sdlc/test.yml?branch=main&style=flat-square&label=tests&logo=githubactions&logoColor=white)](https://github.com/neemydev/ai-native-sdlc/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-0.4.0-555?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.1-555?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square&logo=claude&logoColor=white)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
