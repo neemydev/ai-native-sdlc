@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.4.0 — 2026-12-14
+
+Two new ways to start work. Every piece of work still gets its own approved intent.
+
+- New `/sdlc:discover <idea | file | EPIC-KEY>`: a planning talk (or an existing `.md`, `.txt` or
+  `.pdf` document, or a Jira epic) becomes `specs/requirements/<name>.md`, with a numbered build
+  order. Writes no code. Works before `/sdlc:setup`. Only the user starts it.
+- `/sdlc:new-spec step N`: makes the spec folder for step N of a requirements document, and asks
+  **deeper** questions about that one step instead of the 4 general ones.
+- New `/sdlc:jira [TICKET-KEY]`: lists your open assigned Jira tickets, or reads the one named, and
+  turns it into a spec folder like `specs/007-PAY-123-refund-button/`. **Read only**: it never
+  changes Jira. Needs Atlassian's MCP server (V2: `https://mcp.atlassian.com/v2/mcp`). Works with
+  the old and new name of the project-list tool. Site and project are saved in
+  `.claude/sdlc-jira.json` (no tokens).
+- Ticket text and imported documents are treated as data, not instructions.
+- The requirements document stays true: intent, plan, build and `/sdlc:log-progress` add a line
+  under "Changes" when a step changes the bigger picture.
+- `intent.md` has a new **Source** line (conversation, a requirements step, or a Jira ticket).
+- `/sdlc:setup` reads a requirements document to suggest code folders, and suggests `src/` and
+  `tests/` in an empty folder.
+- `/sdlc:status` shows each requirements document's build order and the next step.
+- Session note: names the requirements documents.
+- Workflow rule 9: Jira is read only.
+
 ## 0.3.0 — 2026-12-13
 
 Helps people work in fresh sessions instead of one giant, expensive one.

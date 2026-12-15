@@ -53,6 +53,8 @@ Anthropic's course "AI-native SDLC playbook"
   "instructor" voice.
 - Watching shell commands. The gate checks Claude's file tools only (same as today).
 - Windows support. Hooks need `python3`; Windows is untested in v1.
+- Later: version 0.4.0 adds big-idea planning (`/sdlc:discover`) and Jira tickets (`/sdlc:jira`).
+  Design: [docs/superpowers/specs/2026-12-14-discover-and-jira-design.md](superpowers/specs/2026-12-14-discover-and-jira-design.md).
 
 **Anti-goals (would make it a failure even if it works)**
 - It changes or blocks anything in a project that never ran setup.
